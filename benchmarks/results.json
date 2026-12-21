@@ -1,0 +1,866 @@
+{
+  "model_name": "FinePrint-Tiny v0.1.0 (FPT2)",
+  "dataset": "coastalcph/lex_glue (unfair_tos, CC BY 4.0)",
+  "splits": {
+    "train": 5532,
+    "validation": 2275,
+    "test": 1607
+  },
+  "architecture": {
+    "v_word": 2048,
+    "v_char": 2048,
+    "d_word": 24,
+    "d_char": 12,
+    "d_hidden": 48,
+    "d_mlp": 24,
+    "k_lex_w": 8000,
+    "k_lex_c": 8000,
+    "max_len": 128,
+    "param_count": 209232,
+    "zero_hash_collisions": true
+  },
+  "stage1_path_b": {
+    "alpha_ridge": 0.4,
+    "lambda_kd": 0.35,
+    "val_int8_micro": 0.9527130093702332,
+    "val_int8_macro": 0.7728276360479164,
+    "val_int8_8c_macro": 0.7473536429163024
+  },
+  "best_config": {
+    "v_word": 2048,
+    "v_char": 2048,
+    "d_word": 24,
+    "d_char": 12,
+    "d_hidden": 48,
+    "d_mlp": 24,
+    "k_lex_w": 8000,
+    "k_lex_c": 8000,
+    "max_len": 128,
+    "name": "res_frozen_B_a030",
+    "alpha": 0.3,
+    "temp": 1.5,
+    "lr": 0.002,
+    "lr_lex": 0.0,
+    "wd": 0.002,
+    "wd_emb": 0.001,
+    "wd_lex": 0.0,
+    "pos_pow": 0.3,
+    "pos_cap": 2.5,
+    "dropout": 0.3,
+    "tok_dropout": 0.12,
+    "epochs": 24,
+    "qat_start": 16,
+    "batch_size": 64,
+    "seq_reg": 0.002
+  },
+  "ablation_log": [
+    {
+      "name": "path_b_distilled_only",
+      "val_int8_micro": 0.9527130093702332,
+      "val_int8_macro": 0.7728276360479164,
+      "val_int8_8c_macro": 0.7473536429163024
+    },
+    {
+      "name": "path_a_only",
+      "val_int8_micro": 0.9377575363261765,
+      "val_int8_macro": 0.6746251374181752,
+      "val_int8_8c_macro": 0.6376040157769581
+    },
+    {
+      "name": "no_kd_joint",
+      "val_int8_micro": 0.9518203618923043,
+      "val_int8_macro": 0.7691023103199738,
+      "val_int8_8c_macro": 0.7431981376559573
+    },
+    {
+      "name": "res_a035_T15_lr15",
+      "val_int8_micro": 0.9520697167755992,
+      "val_int8_macro": 0.7747900953785206,
+      "val_int8_8c_macro": 0.74962375008836
+    },
+    {
+      "name": "res_a025_T20_lr20",
+      "val_int8_micro": 0.953397212543554,
+      "val_int8_macro": 0.774673358721322,
+      "val_int8_8c_macro": 0.7493691944163339
+    },
+    {
+      "name": "res_a045_T15_lr10",
+      "val_int8_micro": 0.953397212543554,
+      "val_int8_macro": 0.7765243060786217,
+      "val_int8_8c_macro": 0.7513933548211407
+    },
+    {
+      "name": "res_frozen_B_a030",
+      "val_int8_micro": 0.953397212543554,
+      "val_int8_macro": 0.7770059707493069,
+      "val_int8_8c_macro": 0.7519892073653438
+    }
+  ],
+  "export": {
+    "path": "C:\\Users\\Andrewq\\Projects\\changetheworld\\fineprint-tiny\\models\\fineprint_tiny_v1.fpt",
+    "format": "FPT2",
+    "total_bytes": 327288,
+    "total_kb": 319.62,
+    "section_bytes": {
+      "header_vocab_lexkeys_idf": 99896,
+      "e_word": 57344,
+      "e_char": 32768,
+      "conv3_w": 252,
+      "conv3_b": 144,
+      "conv5_w": 324,
+      "conv5_b": 144,
+      "pw_w": 3648,
+      "pw_b": 192,
+      "skip_w": 1920,
+      "skip_b": 192,
+      "norm_gamma": 192,
+      "norm_beta": 192,
+      "attn_q": 416,
+      "head_w1": 1248,
+      "head_b1": 96,
+      "head_w2": 224,
+      "head_b2": 32,
+      "lex_w": 128032,
+      "lex_b": 32
+    }
+  },
+  "thresholds_int8": [
+    0.58,
+    0.48,
+    0.81,
+    0.57,
+    0.83,
+    0.44,
+    0.33,
+    0.56
+  ],
+  "fp32_vs_int8_logit_diff": {
+    "max": 0.08005857467651367,
+    "mean": 0.013053661212325096
+  },
+  "python_numpy_latency_ms_per_clause": 1.0293,
+  "fineprint_tiny_fp32": {
+    "val_calibrated": {
+      "lexglue_micro_f1": 0.953397212543554,
+      "lexglue_macro_f1": 0.7770059707493069,
+      "unfair8_micro_f1": 0.75,
+      "unfair8_macro_f1": 0.7519892073653438,
+      "any_unfair_f1": 0.7853881278538812,
+      "any_unfair_precision": 0.8269230769230769,
+      "any_unfair_recall": 0.7478260869565218,
+      "fair_f1": 0.9771400778210116,
+      "per_class_f1": {
+        "Limitation of liability": 0.7285714285714285,
+        "Unilateral termination": 0.7796610169491526,
+        "Unilateral change": 0.6938775510204082,
+        "Content removal": 0.6428571428571429,
+        "Contract by using": 0.8125,
+        "Choice of law": 0.8387096774193549,
+        "Jurisdiction": 0.8947368421052632,
+        "Arbitration": 0.625
+      },
+      "per_class_support": {
+        "Limitation of liability": 67,
+        "Unilateral termination": 59,
+        "Unilateral change": 28,
+        "Content removal": 32,
+        "Contract by using": 18,
+        "Choice of law": 18,
+        "Jurisdiction": 18,
+        "Arbitration": 9
+      }
+    },
+    "test_05": {
+      "lexglue_micro_f1": 0.9487572875115066,
+      "lexglue_macro_f1": 0.775209426097933,
+      "unfair8_micro_f1": 0.7376623376623377,
+      "unfair8_macro_f1": 0.7499811680344961,
+      "any_unfair_f1": 0.8058823529411765,
+      "any_unfair_precision": 0.8154761904761905,
+      "any_unfair_recall": 0.7965116279069767,
+      "fair_f1": 0.9770354906054279,
+      "per_class_f1": {
+        "Limitation of liability": 0.7142857142857143,
+        "Unilateral termination": 0.7532467532467533,
+        "Unilateral change": 0.6666666666666666,
+        "Content removal": 0.6111111111111112,
+        "Contract by using": 0.8372093023255814,
+        "Choice of law": 0.9230769230769231,
+        "Jurisdiction": 0.8275862068965517,
+        "Arbitration": 0.6666666666666666
+      },
+      "per_class_support": {
+        "Limitation of liability": 38,
+        "Unilateral termination": 38,
+        "Unilateral change": 38,
+        "Content removal": 13,
+        "Contract by using": 23,
+        "Choice of law": 13,
+        "Jurisdiction": 16,
+        "Arbitration": 7
+      }
+    },
+    "test_calibrated": {
+      "lexglue_micro_f1": 0.9496314496314496,
+      "lexglue_macro_f1": 0.7673775700217372,
+      "unfair8_micro_f1": 0.7307692307692307,
+      "unfair8_macro_f1": 0.74115246336989,
+      "any_unfair_f1": 0.7950310559006211,
+      "any_unfair_precision": 0.8533333333333334,
+      "any_unfair_recall": 0.7441860465116279,
+      "fair_f1": 0.9771784232365145,
+      "per_class_f1": {
+        "Limitation of liability": 0.7341772151898734,
+        "Unilateral termination": 0.7692307692307693,
+        "Unilateral change": 0.6129032258064516,
+        "Content removal": 0.625,
+        "Contract by using": 0.6666666666666666,
+        "Choice of law": 0.8888888888888888,
+        "Jurisdiction": 0.8823529411764706,
+        "Arbitration": 0.75
+      },
+      "per_class_support": {
+        "Limitation of liability": 38,
+        "Unilateral termination": 38,
+        "Unilateral change": 38,
+        "Content removal": 13,
+        "Contract by using": 23,
+        "Choice of law": 13,
+        "Jurisdiction": 16,
+        "Arbitration": 7
+      }
+    }
+  },
+  "fineprint_tiny_int8": {
+    "val_calibrated": {
+      "lexglue_micro_f1": 0.953397212543554,
+      "lexglue_macro_f1": 0.7770059707493069,
+      "unfair8_micro_f1": 0.75,
+      "unfair8_macro_f1": 0.7519892073653438,
+      "any_unfair_f1": 0.7853881278538812,
+      "any_unfair_precision": 0.8269230769230769,
+      "any_unfair_recall": 0.7478260869565218,
+      "fair_f1": 0.9771400778210116,
+      "per_class_f1": {
+        "Limitation of liability": 0.7285714285714285,
+        "Unilateral termination": 0.7796610169491526,
+        "Unilateral change": 0.6938775510204082,
+        "Content removal": 0.6428571428571429,
+        "Contract by using": 0.8125,
+        "Choice of law": 0.8387096774193549,
+        "Jurisdiction": 0.8947368421052632,
+        "Arbitration": 0.625
+      },
+      "per_class_support": {
+        "Limitation of liability": 67,
+        "Unilateral termination": 59,
+        "Unilateral change": 28,
+        "Content removal": 32,
+        "Contract by using": 18,
+        "Choice of law": 18,
+        "Jurisdiction": 18,
+        "Arbitration": 9
+      }
+    },
+    "test_05": {
+      "lexglue_micro_f1": 0.9487572875115066,
+      "lexglue_macro_f1": 0.775209426097933,
+      "unfair8_micro_f1": 0.7376623376623377,
+      "unfair8_macro_f1": 0.7499811680344961,
+      "any_unfair_f1": 0.8058823529411765,
+      "any_unfair_precision": 0.8154761904761905,
+      "any_unfair_recall": 0.7965116279069767,
+      "fair_f1": 0.9770354906054279,
+      "per_class_f1": {
+        "Limitation of liability": 0.7142857142857143,
+        "Unilateral termination": 0.7532467532467533,
+        "Unilateral change": 0.6666666666666666,
+        "Content removal": 0.6111111111111112,
+        "Contract by using": 0.8372093023255814,
+        "Choice of law": 0.9230769230769231,
+        "Jurisdiction": 0.8275862068965517,
+        "Arbitration": 0.6666666666666666
+      },
+      "per_class_support": {
+        "Limitation of liability": 38,
+        "Unilateral termination": 38,
+        "Unilateral change": 38,
+        "Content removal": 13,
+        "Contract by using": 23,
+        "Choice of law": 13,
+        "Jurisdiction": 16,
+        "Arbitration": 7
+      }
+    },
+    "test_calibrated": {
+      "lexglue_micro_f1": 0.9471744471744472,
+      "lexglue_macro_f1": 0.7545773496159242,
+      "unfair8_micro_f1": 0.7182320441988951,
+      "unfair8_macro_f1": 0.7269230152080322,
+      "any_unfair_f1": 0.78125,
+      "any_unfair_precision": 0.8445945945945946,
+      "any_unfair_recall": 0.7267441860465116,
+      "fair_f1": 0.9758120248790602,
+      "per_class_f1": {
+        "Limitation of liability": 0.725,
+        "Unilateral termination": 0.7532467532467533,
+        "Unilateral change": 0.6229508196721312,
+        "Content removal": 0.6060606060606061,
+        "Contract by using": 0.6666666666666666,
+        "Choice of law": 0.9230769230769231,
+        "Jurisdiction": 0.8125,
+        "Arbitration": 0.7058823529411765
+      },
+      "per_class_support": {
+        "Limitation of liability": 38,
+        "Unilateral termination": 38,
+        "Unilateral change": 38,
+        "Content removal": 13,
+        "Contract by using": 23,
+        "Choice of law": 13,
+        "Jurisdiction": 16,
+        "Arbitration": 7
+      }
+    }
+  },
+  "teacher": {
+    "teacher_model": "nlpaueb/legal-bert-base-uncased",
+    "teacher_size_mb": 438.0,
+    "teacher_params_m": 109.5,
+    "folds": 5,
+    "oof_train_05": {
+      "lexglue_micro_f1": 0.9341338513155572,
+      "lexglue_macro_f1": 0.7722848735964626,
+      "unfair8_micro_f1": 0.7089880578252671,
+      "unfair8_macro_f1": 0.7474542783789685,
+      "any_unfair_f1": 0.7870579382994732,
+      "any_unfair_precision": 0.748211731044349,
+      "any_unfair_recall": 0.8301587301587302,
+      "fair_f1": 0.970929635336415,
+      "per_class_f1": {
+        "Limitation of liability": 0.6651053864168618,
+        "Unilateral termination": 0.6979472140762464,
+        "Unilateral change": 0.7335907335907336,
+        "Content removal": 0.5482233502538071,
+        "Contract by using": 0.8427672955974843,
+        "Choice of law": 0.875,
+        "Jurisdiction": 0.8450704225352113,
+        "Arbitration": 0.7719298245614035
+      },
+      "per_class_support": {
+        "Limitation of liability": 191,
+        "Unilateral termination": 139,
+        "Unilateral change": 122,
+        "Content removal": 73,
+        "Contract by using": 76,
+        "Choice of law": 39,
+        "Jurisdiction": 34,
+        "Arbitration": 28
+      }
+    },
+    "val_ens_05": {
+      "lexglue_micro_f1": 0.9418629781716015,
+      "lexglue_macro_f1": 0.7367816206121252,
+      "unfair8_micro_f1": 0.7083333333333334,
+      "unfair8_macro_f1": 0.7069958376295196,
+      "any_unfair_f1": 0.7975951903807615,
+      "any_unfair_precision": 0.7397769516728625,
+      "any_unfair_recall": 0.8652173913043478,
+      "fair_f1": 0.9750678844729697,
+      "per_class_f1": {
+        "Limitation of liability": 0.7142857142857143,
+        "Unilateral termination": 0.7323943661971831,
+        "Unilateral change": 0.6666666666666666,
+        "Content removal": 0.6027397260273972,
+        "Contract by using": 0.723404255319149,
+        "Choice of law": 0.8,
+        "Jurisdiction": 0.8947368421052632,
+        "Arbitration": 0.5217391304347826
+      },
+      "per_class_support": {
+        "Limitation of liability": 67,
+        "Unilateral termination": 59,
+        "Unilateral change": 28,
+        "Content removal": 32,
+        "Contract by using": 18,
+        "Choice of law": 18,
+        "Jurisdiction": 18,
+        "Arbitration": 9
+      }
+    },
+    "val_ens_calibrated": {
+      "lexglue_micro_f1": 0.9594448058989373,
+      "lexglue_macro_f1": 0.7862370748136757,
+      "unfair8_micro_f1": 0.7611336032388664,
+      "unfair8_macro_f1": 0.7616116812324243,
+      "any_unfair_f1": 0.8406466512702079,
+      "any_unfair_precision": 0.896551724137931,
+      "any_unfair_recall": 0.7913043478260869,
+      "fair_f1": 0.9832402234636871,
+      "per_class_f1": {
+        "Limitation of liability": 0.7666666666666667,
+        "Unilateral termination": 0.7727272727272727,
+        "Unilateral change": 0.7368421052631579,
+        "Content removal": 0.6176470588235294,
+        "Contract by using": 0.8888888888888888,
+        "Choice of law": 0.8,
+        "Jurisdiction": 0.8947368421052632,
+        "Arbitration": 0.6153846153846154
+      },
+      "per_class_support": {
+        "Limitation of liability": 67,
+        "Unilateral termination": 59,
+        "Unilateral change": 28,
+        "Content removal": 32,
+        "Contract by using": 18,
+        "Choice of law": 18,
+        "Jurisdiction": 18,
+        "Arbitration": 9
+      }
+    },
+    "test_single_avg_05": {
+      "lexglue_micro_f1": 0.9472539001818895,
+      "lexglue_macro_f1": 0.7664905168915345
+    },
+    "test_ens_05": {
+      "lexglue_micro_f1": 0.9511301160659743,
+      "lexglue_macro_f1": 0.7815879133249157,
+      "unfair8_micro_f1": 0.7451923076923077,
+      "unfair8_macro_f1": 0.7566481939530914,
+      "any_unfair_f1": 0.848314606741573,
+      "any_unfair_precision": 0.8206521739130435,
+      "any_unfair_recall": 0.877906976744186,
+      "fair_f1": 0.9811056682995102,
+      "per_class_f1": {
+        "Limitation of liability": 0.7435897435897436,
+        "Unilateral termination": 0.7415730337078652,
+        "Unilateral change": 0.725,
+        "Content removal": 0.4782608695652174,
+        "Contract by using": 0.8636363636363636,
+        "Choice of law": 0.96,
+        "Jurisdiction": 0.9696969696969697,
+        "Arbitration": 0.5714285714285714
+      },
+      "per_class_support": {
+        "Limitation of liability": 38,
+        "Unilateral termination": 38,
+        "Unilateral change": 38,
+        "Content removal": 13,
+        "Contract by using": 23,
+        "Choice of law": 13,
+        "Jurisdiction": 16,
+        "Arbitration": 7
+      }
+    },
+    "test_ens_calibrated": {
+      "lexglue_micro_f1": 0.9586270303401777,
+      "lexglue_macro_f1": 0.8164395415700544,
+      "unfair8_micro_f1": 0.7664041994750657,
+      "unfair8_macro_f1": 0.7954896265286291,
+      "any_unfair_f1": 0.8614457831325302,
+      "any_unfair_precision": 0.89375,
+      "any_unfair_recall": 0.8313953488372093,
+      "fair_f1": 0.9840388619014573,
+      "per_class_f1": {
+        "Limitation of liability": 0.75,
+        "Unilateral termination": 0.7529411764705882,
+        "Unilateral change": 0.7536231884057971,
+        "Content removal": 0.5,
+        "Contract by using": 0.8205128205128205,
+        "Choice of law": 0.96,
+        "Jurisdiction": 0.9696969696969697,
+        "Arbitration": 0.8571428571428571
+      },
+      "per_class_support": {
+        "Limitation of liability": 38,
+        "Unilateral termination": 38,
+        "Unilateral change": 38,
+        "Content removal": 13,
+        "Contract by using": 23,
+        "Choice of law": 13,
+        "Jurisdiction": 16,
+        "Arbitration": 7
+      }
+    },
+    "thresholds": [
+      0.8199999928474426,
+      0.6800000071525574,
+      0.75,
+      0.550000011920929,
+      0.8399999737739563,
+      0.5,
+      0.5,
+      0.7400000095367432
+    ],
+    "tfidf_linear": {
+      "best_C": 12.0,
+      "num_features": 39384,
+      "weights_fp32_kb": 1230.8,
+      "thresholds": [
+        0.8399999737739563,
+        0.5299999713897705,
+        0.6700000166893005,
+        0.5199999809265137,
+        0.7699999809265137,
+        0.5,
+        0.44999998807907104,
+        0.7300000190734863
+      ],
+      "val_05": {
+        "lexglue_micro_f1": 0.9414326148486828,
+        "lexglue_macro_f1": 0.7321639763231477,
+        "unfair8_micro_f1": 0.7153558052434457,
+        "unfair8_macro_f1": 0.7022875775764015,
+        "any_unfair_f1": 0.7617107942973523,
+        "any_unfair_precision": 0.7164750957854407,
+        "any_unfair_recall": 0.8130434782608695,
+        "fair_f1": 0.9711751662971175,
+        "per_class_f1": {
+          "Limitation of liability": 0.6986301369863014,
+          "Unilateral termination": 0.765625,
+          "Unilateral change": 0.6129032258064516,
+          "Content removal": 0.7017543859649122,
+          "Contract by using": 0.75,
+          "Choice of law": 0.8125,
+          "Jurisdiction": 0.8421052631578947,
+          "Arbitration": 0.43478260869565216
+        },
+        "per_class_support": {
+          "Limitation of liability": 67,
+          "Unilateral termination": 59,
+          "Unilateral change": 28,
+          "Content removal": 32,
+          "Contract by using": 18,
+          "Choice of law": 18,
+          "Jurisdiction": 18,
+          "Arbitration": 9
+        }
+      },
+      "val_calibrated": {
+        "lexglue_micro_f1": 0.9540204837655263,
+        "lexglue_macro_f1": 0.7714602388601369,
+        "unfair8_micro_f1": 0.7525987525987526,
+        "unfair8_macro_f1": 0.7456921844917535,
+        "any_unfair_f1": 0.7918552036199095,
+        "any_unfair_precision": 0.8254716981132075,
+        "any_unfair_recall": 0.7608695652173914,
+        "fair_f1": 0.9776046738072055,
+        "per_class_f1": {
+          "Limitation of liability": 0.7241379310344828,
+          "Unilateral termination": 0.784,
+          "Unilateral change": 0.6545454545454545,
+          "Content removal": 0.7142857142857143,
+          "Contract by using": 0.8205128205128205,
+          "Choice of law": 0.8125,
+          "Jurisdiction": 0.9,
+          "Arbitration": 0.5555555555555556
+        },
+        "per_class_support": {
+          "Limitation of liability": 67,
+          "Unilateral termination": 59,
+          "Unilateral change": 28,
+          "Content removal": 32,
+          "Contract by using": 18,
+          "Choice of law": 18,
+          "Jurisdiction": 18,
+          "Arbitration": 9
+        }
+      },
+      "test_05": {
+        "lexglue_micro_f1": 0.947109471094711,
+        "lexglue_macro_f1": 0.7714881653104771,
+        "unfair8_micro_f1": 0.7437185929648241,
+        "unfair8_macro_f1": 0.7459900584339925,
+        "any_unfair_f1": 0.8055555555555556,
+        "any_unfair_precision": 0.7712765957446809,
+        "any_unfair_recall": 0.8430232558139535,
+        "fair_f1": 0.9754730203223546,
+        "per_class_f1": {
+          "Limitation of liability": 0.7469879518072289,
+          "Unilateral termination": 0.7441860465116279,
+          "Unilateral change": 0.676056338028169,
+          "Content removal": 0.6857142857142857,
+          "Contract by using": 0.8260869565217391,
+          "Choice of law": 0.8888888888888888,
+          "Jurisdiction": 0.8,
+          "Arbitration": 0.6
+        },
+        "per_class_support": {
+          "Limitation of liability": 38,
+          "Unilateral termination": 38,
+          "Unilateral change": 38,
+          "Content removal": 13,
+          "Contract by using": 23,
+          "Choice of law": 13,
+          "Jurisdiction": 16,
+          "Arbitration": 7
+        }
+      },
+      "test_calibrated": {
+        "lexglue_micro_f1": 0.9541397353031702,
+        "lexglue_macro_f1": 0.7991346676884902,
+        "unfair8_micro_f1": 0.7593582887700535,
+        "unfair8_macro_f1": 0.7765917185408557,
+        "any_unfair_f1": 0.8259587020648967,
+        "any_unfair_precision": 0.8383233532934131,
+        "any_unfair_recall": 0.813953488372093,
+        "fair_f1": 0.9794782608695652,
+        "per_class_f1": {
+          "Limitation of liability": 0.7323943661971831,
+          "Unilateral termination": 0.7529411764705882,
+          "Unilateral change": 0.6956521739130435,
+          "Content removal": 0.6857142857142857,
+          "Contract by using": 0.8571428571428571,
+          "Choice of law": 0.8888888888888888,
+          "Jurisdiction": 0.8,
+          "Arbitration": 0.8
+        },
+        "per_class_support": {
+          "Limitation of liability": 38,
+          "Unilateral termination": 38,
+          "Unilateral change": 38,
+          "Content removal": 13,
+          "Contract by using": 23,
+          "Choice of law": 13,
+          "Jurisdiction": 16,
+          "Arbitration": 7
+        }
+      }
+    }
+  },
+  "published_lexglue_baselines": [
+    {
+      "name": "TFIDF + SVM (LexGLUE)",
+      "size_mb": 12.0,
+      "lexglue_micro_f1": 0.954,
+      "lexglue_macro_f1": 0.788,
+      "note": "Chalkidis et al. ACL 2022 Table 3"
+    },
+    {
+      "name": "RoBERTa-base (LexGLUE)",
+      "size_mb": 499.0,
+      "lexglue_micro_f1": 0.952,
+      "lexglue_macro_f1": 0.792,
+      "note": "Chalkidis et al. ACL 2022 Table 3"
+    },
+    {
+      "name": "DeBERTa-base (LexGLUE)",
+      "size_mb": 556.0,
+      "lexglue_micro_f1": 0.955,
+      "lexglue_macro_f1": 0.803,
+      "note": "Chalkidis et al. ACL 2022 Table 3"
+    },
+    {
+      "name": "Longformer-base (LexGLUE)",
+      "size_mb": 597.0,
+      "lexglue_micro_f1": 0.955,
+      "lexglue_macro_f1": 0.809,
+      "note": "Chalkidis et al. ACL 2022 Table 3"
+    },
+    {
+      "name": "BERT-base (LexGLUE)",
+      "size_mb": 438.0,
+      "lexglue_micro_f1": 0.956,
+      "lexglue_macro_f1": 0.813,
+      "note": "Chalkidis et al. ACL 2022 Table 3"
+    },
+    {
+      "name": "BigBird-base (LexGLUE)",
+      "size_mb": 512.0,
+      "lexglue_micro_f1": 0.957,
+      "lexglue_macro_f1": 0.813,
+      "note": "Chalkidis et al. ACL 2022 Table 3"
+    },
+    {
+      "name": "CaseLaw-BERT (LexGLUE)",
+      "size_mb": 438.0,
+      "lexglue_micro_f1": 0.96,
+      "lexglue_macro_f1": 0.823,
+      "note": "Chalkidis et al. ACL 2022 Table 3"
+    },
+    {
+      "name": "Legal-BERT (LexGLUE)",
+      "size_mb": 438.0,
+      "lexglue_micro_f1": 0.96,
+      "lexglue_macro_f1": 0.83,
+      "note": "Chalkidis et al. ACL 2022 Table 3"
+    }
+  ],
+  "runtime_benchmarks": {
+    "python_numpy": {
+      "clauses": 1607,
+      "elapsed_ms": 1879.95,
+      "us_per_clause": 1169.85,
+      "clauses_per_sec": 854.8
+    },
+    "pure_js_v8": {
+      "clauses": 4821,
+      "elapsed_ms": 915.71,
+      "us_per_clause": 189.94,
+      "clauses_per_sec": 5264.76
+    },
+    "native_rust": {
+      "clauses": 16070,
+      "elapsed_ms": 1423.23,
+      "us_per_clause": 88.56,
+      "clauses_per_sec": 11291.2
+    }
+  },
+  "attention_examples": [
+    {
+      "label": "Arbitration",
+      "class_id": 7,
+      "text": "Any dispute arising out of these terms shall be resolved exclusively by binding arbitration and you waive any right to participate in a class action.",
+      "prob": 0.9621351361274719,
+      "tokens": [
+        "any",
+        "dispute",
+        "arising",
+        "out",
+        "of",
+        "these",
+        "terms",
+        "shall",
+        "be",
+        "resolved",
+        "exclusively",
+        "by",
+        "binding",
+        "arbitration",
+        "and",
+        "you",
+        "waive",
+        "any",
+        "right",
+        "to",
+        "participate",
+        "in",
+        "a",
+        "class",
+        "action"
+      ],
+      "weights": [
+        0.0626884326338768,
+        0.07373770326375961,
+        0.05046648904681206,
+        0.033991727977991104,
+        0.034450650215148926,
+        0.03691963478922844,
+        0.03123427741229534,
+        0.012942484579980373,
+        0.029069729149341583,
+        0.05302721634507179,
+        0.046825338155031204,
+        0.03354461118578911,
+        0.05929774418473244,
+        0.07163717597723007,
+        0.022815663367509842,
+        0.030832452699542046,
+        0.06682887673377991,
+        0.01694059744477272,
+        0.013782383874058723,
+        0.019993921741843224,
+        0.02419179491698742,
+        0.024032365530729294,
+        0.031739965081214905,
+        0.06678100675344467,
+        0.052227724343538284
+      ]
+    },
+    {
+      "label": "Uni. Change",
+      "class_id": 2,
+      "text": "We reserve the right to modify or replace these terms at any time at our sole discretion without prior notice.",
+      "prob": 0.9790118336677551,
+      "tokens": [
+        "we",
+        "reserve",
+        "the",
+        "right",
+        "to",
+        "modify",
+        "or",
+        "replace",
+        "these",
+        "terms",
+        "at",
+        "any",
+        "time",
+        "at",
+        "our",
+        "sole",
+        "discretion",
+        "without",
+        "prior",
+        "notice"
+      ],
+      "weights": [
+        0.05648783966898918,
+        0.030303096398711205,
+        0.04330999031662941,
+        0.04195714741945267,
+        0.0616019032895565,
+        0.07387344539165497,
+        0.04401341453194618,
+        0.027402983978390694,
+        0.037612345069646835,
+        0.043884895741939545,
+        0.07592227309942245,
+        0.06484430283308029,
+        0.09626617282629013,
+        0.07273736596107483,
+        0.04704521968960762,
+        0.015698013827204704,
+        0.023405328392982483,
+        0.03992469608783722,
+        0.05185000225901604,
+        0.05185963585972786
+      ]
+    },
+    {
+      "label": "Liability",
+      "class_id": 0,
+      "text": "In no event shall the company be liable for any indirect, incidental, special, or consequential damages whatsoever.",
+      "prob": 0.9998458623886108,
+      "tokens": [
+        "in",
+        "no",
+        "event",
+        "shall",
+        "the",
+        "company",
+        "be",
+        "liable",
+        "for",
+        "any",
+        "indirect",
+        "incidental",
+        "special",
+        "or",
+        "consequential",
+        "damages",
+        "whatsoever"
+      ],
+      "weights": [
+        0.05255464091897011,
+        0.058236218988895416,
+        0.058550674468278885,
+        0.07385852187871933,
+        0.07923023402690887,
+        0.06854285299777985,
+        0.04824833199381828,
+        0.05526430159807205,
+        0.055491700768470764,
+        0.07294941693544388,
+        0.04829728230834007,
+        0.054046161472797394,
+        0.05359668657183647,
+        0.058521028608083725,
+        0.05396110936999321,
+        0.052640508860349655,
+        0.05601029843091965
+      ]
+    }
+  ]
+}

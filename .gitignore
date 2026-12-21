@@ -1,0 +1,11 @@
+.venv/
+checkpoints/
+data/
+rust/target/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+*.tmp
+*.zip
+*.exe

@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "FinePrint-Tiny — Offline Terms Scanner",
+  "version": "0.1.0",
+  "description": "Scans Terms of Service & contracts completely offline using a sub-500 KB neural model. Zero cloud requests, zero tracking.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Scan Fine Print (Offline)",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "models/fineprint_tiny_v1.fpt"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

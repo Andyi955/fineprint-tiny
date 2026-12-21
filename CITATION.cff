@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use FinePrint-Tiny, please cite it as below."
+title: "FinePrint-Tiny: Sub-500 KB Offline Neural Predatory Terms-of-Service Scanner"
+version: 0.1.0
+date-released: 2026-12-21
+license: MIT
+repository-code: "https://github.com/Andyi955/fineprint-tiny"
+url: "https://andyi955.github.io/fineprint-tiny/"
+authors:
+  - name: "Andrew Ivory"
+    email: "47563948+Andyi955@users.noreply.github.com"
+abstract: >-
+  A sub-500 KB INT8 quantized dual-path neural network distilled from a 5-fold
+  out-of-fold Legal-BERT ensemble on the CC BY 4.0 LexGLUE unfair_tos benchmark.
+  Runs completely offline with zero external dependencies across Pure JavaScript
+  (strict-CSP / Chrome & Edge MV3 extension), Python/NumPy, and native Rust
+  with bit-exact cross-runtime parity and per-class word-level attention
+  highlights.
+keywords:
+  - consumer-protection
+  - terms-of-service
+  - legal-nlp
+  - knowledge-distillation
+  - quantization
+  - edge-ai
+  - browser-extension
+  - rust

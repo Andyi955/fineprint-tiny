@@ -1,0 +1,15 @@
+[package]
+name = "fineprint-scan"
+version = "0.1.0"
+edition = "2021"
+authors = ["Andrew Ivory <47563948+Andyi955@users.noreply.github.com>"]
+description = "Zero-dependency native Rust inference CLI for FinePrint-Tiny (.fpt v1) offline predatory Terms-of-Service scanner."
+license = "MIT"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

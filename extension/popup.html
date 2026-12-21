@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FinePrint-Tiny</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="header">
+    <div class="brand">
+      <img src="icons/icon48.png" width="22" height="22" alt="" style="border-radius:5px" />
+      <span>FinePrint-Tiny</span>
+    </div>
+    <span class="badge-offline">100% OFFLINE</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="page">Scan This Page</button>
+    <button class="tab-btn" data-tab="paste">Paste Any Text</button>
+  </div>
+
+  <div id="tab-page" class="panel active">
+    <button id="scanPageBtn" class="primary-btn">Scan Page &amp; Highlight Traps</button>
+    <button id="clearHighlightsBtn" class="secondary-btn">Clear Page Highlights</button>
+    <div id="pageStatus" class="status-note">Reads visible page text locally. Zero bytes leave your browser.</div>
+    <div id="pageResults"></div>
+  </div>
+
+  <div id="tab-paste" class="panel">
+    <textarea id="pasteInput" placeholder="Paste any Terms of Service, lease, checkout fine print, or contract snippet..."></textarea>
+    <button id="scanPasteBtn" class="primary-btn">Analyze Fine Print</button>
+    <div id="pasteResults"></div>
+  </div>
+
+  <div class="footer">
+    <span id="modelMeta">Loading model...</span>
+    <span>MIT · Open Source</span>
+  </div>
+
+  <script src="fineprint-engine.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

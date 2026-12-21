@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinePrint-Tiny — Offline Neural Terms-of-Service Scanner</title>
+  <meta name="description" content="Scan any Terms of Service or contract for predatory clauses in milliseconds, 100% offline in your browser. Sub-500 KB INT8 neural model distilled from Legal-BERT." />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-card: #131c31;
+      --bg-card-2: #19243d;
+      --border: #263350;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-2: #818cf8;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --danger: #f43f5e;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 18% 0%, #17203f 0%, var(--bg) 52%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    a { color: #a5b4fc; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .logo-wrap { display: flex; align-items: center; gap: 12px; }
+    .logo-badge {
+      width: 42px; height: 42px; border-radius: 11px;
+      background: linear-gradient(135deg, #4f46e5, #10b981);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 18px; color: #fff;
+      box-shadow: 0 8px 22px rgba(79, 70, 229, 0.35);
+    }
+    h1 { margin: 0; font-size: 26px; letter-spacing: -0.02em; }
+    .subtitle { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+    .nav-links { display: flex; gap: 10px; align-items: center; }
+    .pill-link {
+      font-size: 12.5px; font-weight: 600;
+      padding: 7px 13px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--bg-card); color: var(--text);
+    }
+    .pill-link.primary {
+      background: linear-gradient(135deg, #4f46e5, #6366f1); border-color: transparent; color: #fff;
+    }
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+    }
+    .stat-val { font-size: 21px; font-weight: 700; color: #fff; letter-spacing: -0.01em; }
+    .stat-lbl { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .offline-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: #6ee7b7; font-size: 11.5px; font-weight: 600;
+      padding: 3px 10px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .panel-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 12px; flex-wrap: wrap;
+    }
+    .panel h2 { margin: 0; font-size: 16px; }
+    .demo-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .demo-btn {
+      background: var(--bg-card-2); color: #dbeafe;
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 11px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .demo-btn:hover { border-color: var(--accent-2); background: #223052; }
+    textarea {
+      width: 100%; min-height: 295px; resize: vertical;
+      background: #0c1324; color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 13px; font-family: inherit; font-size: 13.5px; line-height: 1.55;
+    }
+    textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+    .actions {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-top: 12px; flex-wrap: wrap;
+    }
+    .scan-btn {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #fff; border: none; border-radius: 10px;
+      padding: 10px 20px; font-size: 14px; font-weight: 700; cursor: pointer;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
+    }
+    .scan-btn:hover { filter: brightness(1.08); }
+    .scan-btn:disabled { opacity: 0.55; cursor: wait; }
+    .clear-btn {
+      background: transparent; border: 1px solid var(--border); color: var(--muted);
+      border-radius: 8px; padding: 8px 13px; font-size: 12.5px; cursor: pointer;
+    }
+    .risk-banner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 13px 15px; border-radius: 10px;
+      background: #0e1629; border: 1px solid var(--border); margin-bottom: 14px;
+    }
+    .risk-score { font-size: 28px; font-weight: 800; line-height: 1; }
+    .risk-tag {
+      font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    }
+    .risk-Low { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .risk-Moderate { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .risk-High { background: rgba(249, 115, 22, 0.18); color: #fdba74; border: 1px solid rgba(249, 115, 22, 0.35); }
+    .risk-Critical { background: rgba(244, 63, 94, 0.18); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.35); }
+    .cat-grid {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px;
+    }
+    .cat-pill {
+      font-size: 11.5px; padding: 4px 9px; border-radius: 999px;
+      border: 1px solid var(--border); background: #0e1629; color: var(--muted);
+    }
+    .cat-pill.hit {
+      background: rgba(251, 146, 60, 0.16); color: #fed7aa; border-color: rgba(251, 146, 60, 0.45);
+      font-weight: 600;
+    }
+    .clause-list {
+      display: flex; flex-direction: column; gap: 10px;
+      max-height: 440px; overflow-y: auto; padding-right: 4px;
+    }
+    .clause-card {
+      background: #0e1629; border: 1px solid var(--border);
+      border-radius: 9px; padding: 11px 13px;
+    }
+    .clause-card.flagged {
+      border-left: 4px solid var(--warn); background: #181c2b;
+    }
+    .clause-card.severe {
+      border-left: 4px solid var(--danger); background: #1c1724;
+    }
+    .clause-card.safe {
+      border-left: 4px solid var(--ok); opacity: 0.85;
+    }
+    .clause-meta {
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px;
+    }
+    .flag-chip {
+      font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 5px;
+      background: rgba(251, 146, 60, 0.18); color: #fdba74; border: 1px solid rgba(251, 146, 60, 0.4);
+    }
+    .safe-chip {
+      font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 5px;
+      background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .clause-body { font-size: 13px; color: #e2e8f0; margin: 0 0 6px; }
+    .tok-hi {
+      padding: 0 2px; border-radius: 3px; color: #fff; font-weight: 600;
+    }
+    .clause-why { font-size: 12px; color: #cbd5e1; margin: 0; }
+    footer {
+      margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+      font-size: 12px; color: var(--muted);
+    }
+    .note-box {
+      margin-top: 14px; font-size: 11.5px; color: var(--muted);
+      background: #0e1629; border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo-wrap">
+        <div class="logo-badge">FP</div>
+        <div>
+          <h1>FinePrint-Tiny</h1>
+          <p class="subtitle">Instant, private predatory Terms-of-Service scanner running 100% inside your browser.</p>
+        </div>
+      </div>
+      <div class="nav-links">
+        <span class="offline-chip" id="modelStatus">Loading model...</span>
+        <a class="pill-link" href="https://github.com/Andyi955/fineprint-tiny" target="_blank" rel="noopener">GitHub</a>
+        <a class="pill-link primary" href="https://github.com/Andyi955/fineprint-tiny/releases/tag/v0.1.0" target="_blank" rel="noopener">Extension v0.1.0</a>
+      </div>
+    </header>
+
+    <div class="stats-bar">
+      <div class="stat-card">
+        <div class="stat-val" id="statSize">&lt; 500 KB</div>
+        <div class="stat-lbl">INT8 binary size (zero WASM)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statCompression">~1,300×</div>
+        <div class="stat-lbl">Smaller than 438 MB Legal-BERT</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statF1">LexGLUE</div>
+        <div class="stat-lbl">Official unfair_tos test F1</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statSpeed">&lt; 1 ms</div>
+        <div class="stat-lbl">Per clause · 0 bytes sent to cloud</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Paste Terms of Service or Pick a Demo</h2>
+        </div>
+        <div class="demo-row">
+          <button class="demo-btn" data-demo="saas">Aggressive SaaS Terms</button>
+          <button class="demo-btn" data-demo="subscription">Arbitration &amp; Auto-Renewal</button>
+          <button class="demo-btn" data-demo="fair">Fair Open-Source Terms</button>
+        </div>
+        <textarea id="tosInput" placeholder="Paste any Terms of Service, user agreement, subscription fine print, or privacy terms here..."></textarea>
+        <div class="actions">
+          <div style="display:flex;gap:8px;align-items:center">
+            <button id="scanBtn" class="scan-btn" disabled>Scan Fine Print</button>
+            <button id="clearBtn" class="clear-btn">Clear</button>
+          </div>
+          <label style="font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;cursor:pointer">
+            <input type="checkbox" id="showSafeChk" /> Show safe clauses
+          </label>
+        </div>
+        <div class="note-box">
+          <strong>Disclaimer:</strong> FinePrint-Tiny is an educational open-source consumer awareness tool trained on the EU consumer-law <code>unfair_tos</code> benchmark (Lippi et al. 2019; Chalkidis et al. ACL 2022, CC BY 4.0). It is not legal advice. Everything runs locally on your device.
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Scan Results &amp; Attention Highlights</h2>
+          <span id="scanTimer" style="font-size:12px;color:var(--muted)">Ready</span>
+        </div>
+
+        <div class="risk-banner">
+          <div>
+            <div style="font-size:12px;color:var(--muted)">Detected Traps</div>
+            <div class="risk-score" id="flaggedSummary">—</div>
+          </div>
+          <span id="riskPill" class="risk-tag risk-Low">Waiting</span>
+        </div>
+
+        <div class="cat-grid" id="catGrid"></div>
+        <div class="clause-list" id="clauseList">
+          <div style="color:var(--muted);font-size:13px;padding:10px 2px">
+            Pick one of the demo agreements on the left or paste any fine print to inspect word-level attention highlights instantly.
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <span>Created by Andrew Ivory · MIT License · Pure JS, zero dependencies, strict-CSP safe</span>
+      <span>Trained on CC BY 4.0 LexGLUE <code>unfair_tos</code> · Zero cloud telemetry</span>
+    </footer>
+  </div>
+
+  <script src="fineprint-engine.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const DEMOS = {
+        saas: `Welcome to CloudCo. By accessing or using our website or services, you agree to be bound by these Terms of Service and all future updates.
+
+We reserve the right to modify, suspend, or replace any part of these Terms at any time at our sole discretion, with or without prior notice.
+
+We may delete, hide, or remove any content you upload to the platform at any time without notice or explanation.
+
+We reserve the right to suspend or terminate your account immediately for any reason or no reason, without refund or advance warning.
+
+In no event shall CloudCo be liable for any indirect, incidental, special, consequential, or punitive damages, including loss of profits or data, even if advised of the possibility of such damages.
+
+All claims must be resolved through binding individual arbitration, and you waive any right to participate in a class action lawsuit or jury trial.
+
+These Terms shall be governed by and construed in accordance with the laws of the State of Delaware, without regard to conflict of law rules.
+
+You agree that any legal action shall be filed exclusively in the federal or state courts located in Santa Clara County, California.`,
+        subscription: `Thank you for subscribing to StreamPlus. Simply continuing to browse our app constitutes your full acceptance of these revised subscription terms.
+
+We may change our pricing, features, or terms of service at any time without notifying you beforehand, and continued use confirms acceptance.
+
+You agree to waive your right to sue in court or join any class action; every dispute will be decided strictly by confidential binding arbitration.
+
+We are not responsible for any service outage, billing error, unauthorized access, or loss of saved playlists, and our total liability is limited to zero dollars.
+
+If we decide to discontinue your account or remove your profile, we may do so at our sole discretion without prior notice.`,
+        fair: `This software is provided under an open-source license designed to protect contributor and user rights equally.
+
+You may view, copy, export, and delete your personal data at any time from your account settings page with no fee.
+
+If we ever make a material change to these terms, we will notify you by email at least 30 days before the change takes effect and ask for your explicit agreement.
+
+Either party may cancel this agreement at any time, and prepaid unused subscription fees will be refunded proportionally.
+
+Nothing in this agreement limits our liability for gross negligence, willful misconduct, or any rights protected by local consumer law.`,
+      };
+
+      const MODEL_META_BAKED = window.FINEPRINT_BENCHMARK_META || null;
+
+      let engine = null;
+      let lastReport = null;
+
+      function escapeHtml(s) {
+        return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function renderTokenHeatmap(clauseText, tokens, attnRow) {
+        if (!tokens || !tokens.length || !attnRow || !attnRow.length) return escapeHtml(clauseText);
+        let maxW = 0;
+        for (let i = 0; i < attnRow.length; i++) if (attnRow[i] > maxW) maxW = attnRow[i];
+        if (maxW <= 0) return escapeHtml(clauseText);
+
+        // Map top tokens -> max attention weight
+        const tokWeight = new Map();
+        for (let i = 0; i < tokens.length; i++) {
+          const k = tokens[i].toLowerCase();
+          const prev = tokWeight.get(k) || 0;
+          if (attnRow[i] > prev) tokWeight.set(k, attnRow[i]);
+        }
+
+        return clauseText
+          .split(/(\s+)/)
+          .map((part) => {
+            const clean = part.toLowerCase().replace(/[^a-z0-9']/g, "").replace(/^'+|'+$/g, "");
+            if (clean.length >= 2 && tokWeight.has(clean)) {
+              const rel = tokWeight.get(clean) / maxW;
+              if (rel >= 0.42) {
+                const alpha = (0.18 + 0.44 * rel).toFixed(2);
+                return `<span class="tok-hi" style="background:rgba(251,146,60,${alpha})">${escapeHtml(part)}</span>`;
+              }
+            }
+            return escapeHtml(part);
+          })
+          .join("");
+      }
+
+      function renderReport() {
+        if (!lastReport) return;
+        const r = lastReport;
+        const showSafe = document.getElementById("showSafeChk").checked;
+        document.getElementById("flaggedSummary").textContent =
+          `${r.flaggedCount} / ${r.totalClauses}`;
+        document.getElementById("scanTimer").textContent =
+          `${r.elapsedMs.toFixed(2)} ms offline`;
+
+        const pill = document.getElementById("riskPill");
+        pill.textContent = `${r.riskLevel} Risk`;
+        pill.className = `risk-tag risk-${r.riskLevel}`;
+
+        const catGrid = document.getElementById("catGrid");
+        catGrid.innerHTML = window.FinePrintTiny.CLASS_SHORT_NAMES.map((name, c) => {
+          const cnt = r.categoryCounts[c];
+          return `<span class="cat-pill ${cnt > 0 ? "hit" : ""}">${escapeHtml(name)}: ${cnt}</span>`;
+        }).join("");
+
+        const list = document.getElementById("clauseList");
+        const toShow = showSafe ? r.clauses : r.clauses.filter((c) => c.isUnfair);
+
+        if (r.totalClauses === 0) {
+          list.innerHTML = `<div style="color:var(--muted);font-size:13px">Enter at least one full sentence (18+ characters).</div>`;
+          return;
+        }
+        if (toShow.length === 0) {
+          list.innerHTML = `<div class="clause-card safe"><div class="clause-meta"><span class="safe-chip">No Traps Flagged</span></div><p class="clause-why">All ${r.totalClauses} scanned clauses look fair under the 8 consumer-law categories checked by FinePrint-Tiny.</p></div>`;
+          return;
+        }
+
+        list.innerHTML = toShow
+          .map((c) => {
+            if (!c.isUnfair) {
+              return `<div class="clause-card safe">
+                <div class="clause-meta"><span class="safe-chip">Looks Fair</span></div>
+                <p class="clause-body">${escapeHtml(c.text)}</p>
+              </div>`;
+            }
+            const topEx = c.explanations[0];
+            const severe = c.explanations.length > 1 || topEx.prob >= 0.85;
+            const chips = c.explanations
+              .map((ex) => `<span class="flag-chip">${escapeHtml(ex.name)} · ${Math.round(ex.prob * 100)}%</span>`)
+              .join("");
+            const body = renderTokenHeatmap(c.text, c.tokens, c.attn[topEx.classId]);
+            return `<div class="clause-card ${severe ? "severe" : "flagged"}">
+              <div class="clause-meta">${chips}</div>
+              <p class="clause-body">${body}</p>
+              <p class="clause-why">${escapeHtml(topEx.plainEnglish)}</p>
+            </div>`;
+          })
+          .join("");
+      }
+
+      function runScan() {
+        if (!engine) return;
+        const text = document.getElementById("tosInput").value;
+        lastReport = engine.scanDocument(text);
+        renderReport();
+      }
+
+      async function init() {
+        const status = document.getElementById("modelStatus");
+        const scanBtn = document.getElementById("scanBtn");
+        try {
+          const resp = await fetch("models/fineprint_tiny_v1.fpt");
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          const buf = await resp.arrayBuffer();
+          engine = new window.FinePrintTiny.FinePrintEngine(buf);
+          const kb = (engine.modelBytes / 1024).toFixed(1);
+          status.textContent = `Offline · ${kb} KB Ready`;
+          document.getElementById("statSize").textContent = `${kb} KB`;
+          document.getElementById("statCompression").textContent = `${Math.round((438 * 1024) / (engine.modelBytes / 1024))}×`;
+          scanBtn.disabled = false;
+
+          // Load verified metrics if present
+          try {
+            const mResp = await fetch("meta.json");
+            if (mResp.ok) {
+              const meta = await mResp.json();
+              document.getElementById("statF1").textContent =
+                `${(meta.micro_f1 * 100).toFixed(1)}% / ${(meta.macro_f1 * 100).toFixed(1)}%`;
+              document.getElementById("statSpeed").textContent =
+                `${meta.rust_us_per_clause ? (meta.rust_us_per_clause / 1000).toFixed(2) : "<0.5"} ms`;
+            }
+          } catch (_) {}
+
+          // Auto-run SaaS demo on load so visitors immediately see results
+          document.getElementById("tosInput").value = DEMOS.saas;
+          runScan();
+        } catch (err) {
+          status.textContent = `Load error: ${err.message}`;
+        }
+      }
+
+      document.getElementById("scanBtn").addEventListener("click", runScan);
+      document.getElementById("clearBtn").addEventListener("click", () => {
+        document.getElementById("tosInput").value = "";
+        lastReport = null;
+        document.getElementById("flaggedSummary").textContent = "—";
+        document.getElementById("riskPill").textContent = "Waiting";
+        document.getElementById("riskPill").className = "risk-tag risk-Low";
+        document.getElementById("catGrid").innerHTML = "";
+        document.getElementById("clauseList").innerHTML = "";
+      });
+      document.getElementById("showSafeChk").addEventListener("change", renderReport);
+      document.querySelectorAll(".demo-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.getElementById("tosInput").value = DEMOS[btn.dataset.demo] || "";
+          runScan();
+        });
+      });
+
+      init();
+    })();
+  </script>
+</body>
+</html>
